@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Plastic</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --brown: #6b4c2a;
+    --text: #1a2e1f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(45,106,79,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--green-mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    background: rgba(82,183,136,0.12);
+    border: 1px solid rgba(82,183,136,0.3);
+    border-radius: 2rem;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--green-dark);
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #3a5a45;
+    max-width: 420px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--green-mid);
+    color: var(--cream);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 0.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green-mid);
+    border: 1.5px solid var(--green-mid);
+    padding: 0.9rem 2rem;
+    border-radius: 0.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-outline:hover { background: var(--green-mid); color: var(--cream); transform: translateY(-2px); }
+
+  /* HERO RIGHT — organic blob visual */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1.2s ease 0.4s both;
+  }
+
+  .blob-container {
+    position: relative;
+    width: 480px;
+    height: 480px;
+  }
+
+  .blob {
+    position: absolute;
+    inset: 0;
+    border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  .blob-1 { background: rgba(45,106,79,0.18); }
+  .blob-2 {
+    inset: 30px;
+    background: rgba(82,183,136,0.22);
+    border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+    animation: morph 6s ease-in-out infinite reverse;
+  }
+
+  .blob-inner {
+    position: absolute;
+    inset: 60px;
+    border-radius: 50% 50% 40% 60% / 50% 40% 60% 50%;
+    background: linear-gradient(135deg, #2d6a4f 0%, #52b788 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: morph 10s ease-in-out infinite 2s;
+  }
+
+  .blob-icon {
+    font-size: 5rem;
+    filter: brightness(10);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* floating badges */
+  .badge {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: 0.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    box-shadow: 0 4px 16px rgba(26,58,42,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green-light);
+    flex-shrink: 0;
+  }
+
+  .badge:nth-child(2) { top: 10%; right: -10%; animation-delay: 0.5s; }
+  .badge:nth-child(3) { bottom: 20%; left: -5%; animation-delay: 1s; }
+  .badge:nth-child(4) { top: 50%; right: -15%; animation-delay: 1.5s; }
+
+  /* STATS STRIP */
+  .stats {
+    background: var(--green-dark);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 3rem 6rem;
+    gap: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+    border-right: 1px solid rgba(245,240,232,0.15);
+    padding: 0 2rem;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--green-light);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 7rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--green-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #3a5a45;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .about-card {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .about-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,58,42,0.1); }
+  .about-card:nth-child(2) { margin-top: 1.5rem; }
+  .about-card:nth-child(4) { margin-top: -1.5rem; }
+
+  .about-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-card p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #6a8a74;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-dark);
+    color: rgba(245,240,232,0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    font-weight: 300;
+  }
+
+  footer span { color: var(--green-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes morph {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%; }
+    50% { border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { padding: 2rem; }
+    .blob-container { width: 300px; height: 300px; }
+    .stats { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(245,240,232,0.15); padding: 1.5rem 0; }
+    .stat:last-child { border-bottom: none; }
+    .about { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">BioPlastic</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Science & Technology Project</span>
+    <h1>The Future<br>is <em>Bio</em><br>Plastic.</h1>
+    <p class="hero-sub">Exploring sustainable, plant-based plastics that decompose naturally — reducing pollution and replacing petroleum-based materials.</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn-primary">Learn More</a>
+      <a href="#benefits" class="btn-outline">Key Benefits</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="blob-container">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob-inner">
+        <div class="blob-icon">🌿</div>
+      </div>
+      <div class="badge"><div class="badge-dot"></div>100% Biodegradable</div>
+      <div class="badge"><div class="badge-dot"></div>Plant-Based</div>
+      <div class="badge"><div class="badge-dot"></div>CO₂ Neutral</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat">
+    <div class="stat-num">450+</div>
+    <div class="stat-label">Years regular plastic takes to decompose</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3–6</div>
+    <div class="stat-label">Months for bioplastic to break down</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8M</div>
+    <div class="stat-label">Tonnes of plastic enter the ocean yearly</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label">About the Project</div>
+    <h2>What is Bio Plastic?</h2>
+    <p>Bioplastics are materials derived from renewable biological sources such as corn starch, sugarcane, or seaweed. Unlike conventional plastics made from petroleum, bioplastics are designed to break down naturally in the environment.</p>
+    <p>This project investigates the science behind bioplastic production, its environmental impact, and its potential to replace traditional single-use plastics in everyday life.</p>
+  </div>
+
+  <div class="about-visual" id="benefits">
+    <div class="about-card">
+      <div class="about-card-icon">🌱</div>
+      <h3>Renewable Sources</h3>
+      <p>Made from plants like corn, potato starch, and sugarcane instead of fossil fuels.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">♻️</div>
+      <h3>Compostable</h3>
+      <p>Breaks down into natural compounds under the right conditions, leaving no toxic residue.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌍</div>
+      <h3>Lower Carbon Footprint</h3>
+      <p>Produces fewer greenhouse gases during manufacturing compared to conventional plastic.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🔬</div>
+      <h3>Scientific Innovation</h3>
+      <p>Cutting-edge research is improving durability, flexibility, and cost-effectiveness.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>BioPlastic Project &nbsp;·&nbsp; <span>Science & Technology</span> &nbsp;·&nbsp; School Portfolio 2026</p>
+</footer>
+
+</body>
+</html>
